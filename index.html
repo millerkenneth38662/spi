@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO 标题：主关键词+长尾词，30字以内 -->
+    <title>唯美清纯论坛_一加手机官方用户交流平台 - 一加论坛</title>
+    <meta name="description" content="唯美清纯论坛是专为一加手机用户打造的官方交流平台，汇聚最新机型资讯、系统更新教程、玩机技巧与同城活动。加油们可在社区交流互动、参与热门话题讨论、获取专属福利。欢迎加入唯美清纯论坛，与千万加油共享极致顺滑的纯净安卓体验。" />
+    <meta name="keywords" content="唯美清纯论坛,一加手机社区,一加论坛,一加用户社区,一加活动,一加系统,一加资讯,一加手机" />
+    <!-- 爬虫索引标签 + 站点图标 + 统计代码 -->
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ================= 全局变量与基础 ================= */
+        :root {
+            --color-primary: #EB0028;
+            --color-primary-light: #FF6B81;
+            --color-bg: #0E1116;
+            --color-bg-light: #141824;
+            --color-card: rgba(255, 255, 255, 0.05);
+            --color-card-hover: rgba(255, 255, 255, 0.09);
+            --color-border: rgba(255, 255, 255, 0.08);
+            --color-text: #F0F2F7;
+            --color-text-muted: #A0A7B8;
+            --color-text-gray: #DCE0EA;
+            --radius-pill: 70px;
+            --radius-round: 24px;
+            --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.18);
+            --font-size: 16px;
+            --line-height: 1.9;
+            --header-height: 72px;
+            --container: 1200px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(160deg, #0E1116 0%, #141824 55%, #0B0C10 100%);
+            color: var(--color-text);
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            overflow-x: hidden;
+            animation: fadeIn 0.6s ease both;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-20px) scale(1.08); opacity: 1; }
+        }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+        /* 滚动进度条 */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+            z-index: 10000;
+            transition: width 0.2s ease;
+            border-radius: 0 3px 3px 0;
+        }
+        /* ================= 固定导航栏 ================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: rgba(14, 17, 22, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 999;
+        }
+        .nav-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            height: 100%;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(235, 0, 40, 0.35);
+        }
+        .logo-icon .plus {
+            color: #fff;
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1;
+            transform: translateY(-1px);
+            font-style: normal;
+        }
+        .logo-text {
+            color: var(--color-text);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-menu a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-menu a:hover {
+            color: var(--color-primary-light);
+        }
+        /* ================= 首屏 Banner ================= */
+        .banner {
+            position: relative;
+            height: 65vh;
+            min-height: 600px;
+            padding-top: var(--header-height);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .banner-bg {
+            position: absolute;
+            z-index: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 15% 30%, rgba(235, 0, 40, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 85% 20%, rgba(255, 107, 129, 0.12) 0%, transparent 45%),
+                linear-gradient(135deg, #0E1116 0%, #131823 100%);
+        }
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+        .banner-left {
+            flex: 1;
+        }
+        .banner-right {
+            flex: 1;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #111;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .banner-tag .arrow {
+            color: var(--color-primary);
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .banner-title {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--color-text);
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .banner-subtitle {
+            color: #C7CDDA;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            max-width: 520px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .banner-tag-item {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text-gray);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-primary);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 26px rgba(235, 0, 40, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(235, 0, 40, 0.4);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--color-text);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-3px);
+        }
+        /* Banner 右侧显示器 */
+        .banner-window {
+            background: rgba(15, 18, 24, 0.95);
+            border: 2px solid #2C3442;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.03);
+        }
+        .window-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .window-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #FF5F57;
+            display: inline-block;
+        }
+        .window-dot:nth-child(2) { background: #FEBC2E; }
+        .window-dot:nth-child(3) { background: #28C840; }
+        .window-title {
+            color: #677087;
+            font-size: 13px;
+            margin-left: 12px;
+            line-height: 1;
+        }
+        .window-body {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+        .window-app {
+            text-align: center;
+        }
+        .window-app-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            margin: 0 auto 8px;
+        }
+        .window-app-name {
+            color: var(--color-text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .window-app-sub {
+            color: var(--color-text-muted);
+            font-size: 12px;
+        }
+        .window-gauge {
+            text-align: center;
+        }
+        .window-gauge .gauge-label {
+            color: var(--color-text-muted);
+            font-size: 13px;
+            margin-top: 6px;
+            display: block;
+        }
+        .window-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .stat-label { color: var(--color-text-muted); }
+        .stat-value { color: var(--color-text); font-weight: 700; }
+        /* ================= 通用模块 ================= */
+        .section {
+            padding: 90px 0;
+            position: relative;
+        }
+        .section-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--color-text);
+            line-height: 1.4;
+        }
+        .section-header .subtitle {
+            color: var(--color-text-muted);
+            margin-top: 12px;
+            font-size: 17px;
+        }
+        .section-divider {
+            width: 56px;
+            height: 4px;
+            background: var(--color-primary);
+            border-radius: 4px;
+            margin: 20px auto 0;
+        }
+        .highlight {
+            color: var(--color-primary-light);
+        }
+        /* ================= 核心优势模块 ================= */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-pill);
+            padding: 40px 32px;
+            transition: all 0.35s ease;
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 107, 129, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            margin-bottom: 22px;
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+        .advantage-card p {
+            color: var(--color-text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        /* ================= 精选视频模块 ================= */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-round);
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 107, 129, 0.25);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-category {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(6px);
+        }
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--color-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50px;
+            padding: 3px 12px;
+            font-size: 12px;
+            color: #fff;
+            backdrop-filter: blur(4px);
+        }
+        .video-info {
+            padding: 18px;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--color-text);
+        }
+        .video-desc {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--color-text-muted);
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-info .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+        .tag-video {
+            background: var(--color-primary);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        /* ================= 相关资讯模块 ================= */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-round);
+            padding: 24px 22px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 107, 129, 0.25);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+        }
+        .news-date {
+            color: var(--color-primary-light);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 57px;
+            color: var(--color-text);
+        }
+        .news-excerpt {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .news-more {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            text-decoration: none;
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.3s ease;
+        }
+        .news-more:hover {
+            color: var(--color-primary-light);
+        }
+        /* ================= 常见问题 FAQ ================= */
+        .faq-wrap {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-round);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 107, 129, 0.2);
+            transform: translateY(-2px);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 22px 26px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-primary-light);
+            user-select: none;
+        }
+        .faq-question i {
+            font-size: 20px;
+            color: var(--color-primary);
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding-left: 26px;
+            padding-right: 26px;
+        }
+        .faq-answer-inner {
+            padding-bottom: 26px;
+            color: var(--color-text-muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+        .faq-answer-inner ul {
+            padding-left: 20px;
+        }
+        .faq-answer-inner li {
+            margin-bottom: 8px;
+        }
+        /* ================= 评论留言模块 ================= */
+        .comment-wrap {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-round);
+            padding: 40px;
+            box-shadow: var(--shadow-card);
+        }
+        .comment-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.6fr;
+            gap: 36px;
+        }
+        .comment-form-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-self: flex-start;
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            color: var(--color-text);
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .comment-form-card textarea {
+            min-height: 120px;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--color-primary);
+        }
+        .comment-submit {
+            align-self: flex-start;
+            background: var(--color-primary);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(235, 0, 40, 0.3);
+        }
+        .comment-list {
+            max-height: 680px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            transition: background 0.3s ease;
+        }
+        .comment-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .comment-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2D3550, #131B2E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--color-primary-light);
+            flex-shrink: 0;
+        }
+        .comment-user {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--color-text);
+        }
+        .comment-time {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+        .comment-tag-row {
+            margin-bottom: 8px;
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+        .comment-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--color-text-gray);
+            margin-bottom: 10px;
+        }
+        .comment-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+        .comment-reply {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .comment-reply:hover {
+            color: var(--color-primary-light);
+        }
+        .comment-actions-right {
+            display: flex;
+            gap: 16px;
+        }
+        .comment-likes,
+        .comment-replies {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .comment-load-more {
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 14px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .comment-load-more i {
+            animation: bounceDown 1.5s infinite;
+        }
+        /* ================= 页脚 ================= */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-inner {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .footer-copyright {
+            color: var(--color-text-muted);
+            font-size: 14px;
+        }
+        .footer-disclaimer {
+            color: var(--color-text-muted);
+            font-size: 13px;
+            margin-top: 8px;
+            opacity: 0.6;
+        }
+        /* ================= 响应式 ================= */
+        @media (max-width: 1024px) {
+            .banner-content {
+                flex-direction: column;
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+            .banner {
+                height: auto;
+                min-height: 0;
+            }
+            .banner-right {
+                width: 100%;
+                max-width: 540px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-layout {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .banner-title {
+                font-size: 32px;
+            }
+            .banner-subtitle {
+                font-size: 16px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .section-header h2 {
+                font-size: 28px;
+            }
+            .comment-wrap {
+                padding: 20px;
+            }
+            .window-body {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .banner-window {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 滚动进度条 -->
+    <div id="scroll-progress"></div>
+    <!-- ================= 固定导航栏 ================= -->
+    <header class="navbar" id="navbar">
+        <nav class="nav-inner">
+            <a class="logo" href="#">
+                <span class="logo-icon"><i class="plus">+</i></span>
+                <span class="logo-text">唯美清纯论坛</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">在线留言</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- ================= 首屏Banner ================= -->
+    <section class="banner" id="home">
+        <div class="banner-bg"></div>
+        <canvas class="particle-canvas" id="particle-canvas"></canvas>
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-tag"><i class="fas fa-arrow-right arrow"></i> 加油，欢迎回家</span>
+                <h1 class="banner-title">加入唯美清纯论坛<br />与千万加油共创精彩</h1>
+                <p class="banner-subtitle">唯美清纯论坛是官方倾力打造的开放交流平台，为你带来新品资讯、系统教程、同城活动与专属福利。每一次点击，都离热爱更近一步。</p>
+                <div class="banner-tags">
+                    <span class="banner-tag-item">新品资讯</span>
+                    <span class="banner-tag-item">系统教程</span>
+                    <span class="banner-tag-item">同城活动</span>
+                    <span class="banner-tag-item">专属福利</span>
+                </div>
+                <div class="banner-btns">
+                    <a href="#section-comment" class="btn-primary"><i class="fas fa-user-plus"></i>立即加入</a>
+                    <a href="#section-advantage" class="btn-secondary">了解更多</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="banner-window">
+                    <div class="window-top">
+                        <span class="window-dot"></span>
+                        <span class="window-dot"></span>
+                        <span class="window-dot"></span>
+                        <span class="window-title">唯美清纯论坛数据总览</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="window-app">
+                            <div class="window-app-icon"><i class="fas fa-bolt"></i></div>
+                            <div class="window-app-name">唯美清纯论坛</div>
+                            <div class="window-app-sub">v6.2.0</div>
+                        </div>
+                        <div class="window-gauge">
+                            <svg width="130" height="130" viewBox="0 0 130 130">
+                                <defs>
+                                    <linearGradient id="gaugeGradient" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#EB0028" />
+                                        <stop offset="100%" stop-color="#FF6B81" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="65" cy="65" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+                                <circle cx="65" cy="65" r="52" fill="none" stroke="url(#gaugeGradient)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="26.1" transform="rotate(-90 65 65)" />
+                                <text x="65" y="76" text-anchor="middle" fill="#F0F2F7" font-size="28" font-weight="700">92%</text>
+                            </svg>
+                            <span class="gauge-label">社区活跃度</span>
+                        </div>
+                        <div class="window-stats">
+                            <div class="stat-item"><span class="stat-label">今日帖数</span><span class="stat-value">1,286</span></div>
+                            <div class="stat-item"><span class="stat-label">在线用户</span><span class="stat-value">28.6K</span></div>
+                            <div class="stat-item"><span class="stat-label">累计会员</span><span class="stat-value">1.02亿</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= 核心优势模块 ================= -->
+    <section class="section" id="section-advantage">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>为什么选择<span class="highlight">唯美清纯论坛</span></h2>
+                <p class="subtitle">六年沉淀，只为给加油最纯粹的用户社区体验</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="advantage-grid">
+                <article class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>官方直连</h3>
+                    <p>品牌动态第一时间发布，产品资讯直接触达，官方团队定期互动答疑，信息真实可靠。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>深度教程</h3>
+                    <p>系统升级指南、玩机技巧分享、省电设置优化，专业详细的内容帮你充分挖掘手机潜能。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-users"></i></div>
+                    <h3>同城会</h3>
+                    <p>覆盖全国多个城市的线下主题活动，与身边加油一起面对面分享玩机乐趣，拓展同好圈层。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-gift"></i></div>
+                    <h3>专属福利</h3>
+                    <p>限量周边、优先购机资格、专属社区勋章与积分兑好礼，长期活跃用户更能解锁隐藏权益。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-comments"></i></div>
+                    <h3>开放讨论</h3>
+                    <p>自由发帖、友好交流、理性探讨，所有用户共同营造温暖、平等、有温度的社区氛围。</p>
+                </article>
+                <article class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>多端同步</h3>
+                    <p>Web端与App端实时同步，收藏、消息、发帖状态无缝共享，随时随地都能畅享社区。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ================= 精选视频模块 ================= -->
+    <section class="section" id="section-video">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>精选<span class="highlight">视频</span>内容</h2>
+                <p class="subtitle">专业评测、实用教程、幕后故事，一网打尽</p>
+            </div>
+            <div class="video-grid">
+                <!-- 视频卡片 1 -->
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #2A2E3F, #1B1E2C);">
+                        <span class="video-category"><i class="fas fa-mobile-screen"></i>手机评测</span>
+                        <button class="play-btn" aria-label="播放视频"><i class="fas fa-play"></i></button>
+                        <span class="video-duration">08:24</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">一加13 深度评测：性能猛兽再度进化</h3>
+                        <p class="video-desc">全面解析一加13的外观、性能、影像与续航表现，看看这台旗舰机究竟强在哪里。</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i>286万</span>
+                            <span><i class="far fa-thumbs-up"></i>18万</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag-video">旗舰机</span>
+                            <span class="tag">评测</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- 视频卡片 2 -->
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #3A1C22, #1A1114);">
+                        <span class="video-category"><i class="fas fa-gamepad"></i>游戏实测</span>
+                        <button class="play-btn" aria-label="播放视频"><i class="fas fa-play"></i></button>
+                        <span class="video-duration">12:18</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">一加Ace 3 Pro 游戏实测</h3>
+                        <p class="video-desc">搭载骁龙8 Gen3，帧率稳定表现惊艳，带你感受电竞级游戏体验。</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i>142万</span>
+                            <span><i class="far fa-thumbs-up"></i>9.6万</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag-video">游戏</span>
+                            <span class="tag">性能</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- 视频卡片 3 -->
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #1E2A2E, #14181B);">
+                        <span class="video-category"><i class="fas fa-camera"></i>影像解析</span>
+                        <button class="play-btn" aria-label="播放视频"><i class="fas fa-play"></i></button>
+                        <span class="video-duration">10:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">一加12 影像系统全解析</h3>
+                        <p class="video-desc">哈苏影像加持，实拍样张欣赏与拍摄技巧分享，记录生活之美。</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i>98万</span>
+                            <span><i class="far fa-thumbs-up"></i>7.2万</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag-video">影像</span>
+                            <span class="tag">哈苏</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- 视频卡片 4 -->
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #272E3B, #1A2028);">
+                        <span class="video-category"><i class="fas fa-gear"></i>系统教程</span>
+                        <button class="play-btn" aria-label="播放视频"><i class="fas fa-play"></i></button>
+                        <span class="video-duration">15:32</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">氢OS使用技巧合集</h3>
+                        <p class="video-desc">从基础操作到隐藏功能，带你玩转一加手机系统，提高日常使用效率。</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i>75万</span>
+                            <span><i class="far fa-thumbs-up"></i>5.1万</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag-video">系统</span>
+                            <span class="tag">教程</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- 视频卡片 5 -->
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #2D2438, #1C1622);">
+                        <span class="video-category"><i class="fas fa-heart"></i>社区故事</span>
+                        <button class="play-btn" aria-label="播放视频"><i class="fas fa-play"></i></button>
+                        <span class="video-duration">06:58</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">唯美清纯论坛年度加油故事</h3>
+                        <p class="video-desc">他们用热爱书写与一加的故事，一起来聆听社区中的温暖瞬间。</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i>52万</span>
+                            <span><i class="far fa-thumbs-up"></i>4.3万</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag-video">社区</span>
+                            <span class="tag">故事</span>
+                        </div>
+                    </div>
+                </article>
+                <!-- 视频卡片 6 -->
+                <article class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #1D1F2C, #141623);">
+                        <span class="video-category"><i class="fas fa-layer-group"></i>产品盘点</span>
+                        <button class="play-btn" aria-label="播放视频"><i class="fas fa-play"></i></button>
+                        <span class="video-duration">09:16</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">一加产品家族图鉴</h3>
+                        <p class="video-desc">从初代一加到一加13，回顾历代机型，见证十年科技旗舰进化史。</p>
+                        <div class="video-meta">
+                            <span><i class="far fa-eye"></i>136万</span>
+                            <span><i class="far fa-thumbs-up"></i>11万</span>
+                        </div>
+                        <div class="tags">
+                            <span class="tag-video">盘点</span>
+                            <span class="tag">历史</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ================= 相关资讯模块 ================= -->
+    <section class="section" id="section-news">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p class="subtitle">唯美清纯论坛最新动态与官方公告</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="news-grid">
+                <!-- 资讯卡片 1 -->
+                <article class="news-card">
+                    <div class="news-date">2026-03-28</div>
+                    <h3 class="news-title">唯美清纯论坛用户数突破一亿，感恩回馈活动同步开启</h3>
+                    <p class="news-excerpt">感谢每一位加油的陪伴，多重好礼放送，包括社区勋章、积分加倍、幸运抽奖活动。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片 2 -->
+                <article class="news-card">
+                    <div class="news-date">2026-03-15</div>
+                    <h3 class="news-title">一加影像创作大赛作品征集启动</h3>
+                    <p class="news-excerpt">用镜头记录生活，参与一加影像创作大赛，赢取年度旗舰手机及哈苏周边大奖。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片 3 -->
+                <article class="news-card">
+                    <div class="news-date">2026-02-22</div>
+                    <h3 class="news-title">唯美清纯论坛版主招募计划正式启动</h3>
+                    <p class="news-excerpt">如果你热爱一加、乐于助人，欢迎加入版主团队，一起维护和谐社区氛围。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片 4 -->
+                <article class="news-card">
+                    <div class="news-date">2026-02-10</div>
+                    <h3 class="news-title">一加线下快闪活动登陆上海，多款新品现场体验</h3>
+                    <p class="news-excerpt">活动现场设置产品体验区、影像画廊、互动抽奖等环节，诚邀加油们前来打卡。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片 5 -->
+                <article class="news-card">
+                    <div class="news-date">2026-01-30</div>
+                    <h3 class="news-title">一加手机开启安卓15系统内测招募计划</h3>
+                    <p class="news-excerpt">首批适配机型名单公布，即日起可在唯美清纯论坛报名参与，抢先体验安卓15新特性。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </article>
+                <!-- 资讯卡片 6 -->
+                <article class="news-card">
+                    <div class="news-date">2026-01-15</div>
+                    <h3 class="news-title">唯美清纯论坛新版界面正式上线，交互体验全面升级</h3>
+                    <p class="news-excerpt">全新设计语言、更流畅的浏览体验、更便捷的互动方式，唯美清纯论坛迎来重大改版。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ================= 常见问题模块 ================= -->
+    <section class="section" id="section-faq">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>常见问题</h2>
+                <p class="subtitle">关于唯美清纯论坛，你关心的都在这里</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-wrap">
+                <!-- FAQ 1 -->
+                <div class="faq-item active">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i>唯美清纯论坛是什么？</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>唯美清纯论坛是由一加官方运营的用户交流平台，为加油们提供产品资讯、使用技巧和互动空间。</li>
+                                <li>社区汇集了大量官方公告、产品教程和用户分享，是一加用户获取一手信息的重要渠道。</li>
+                                <li>你可以在社区中和来自全球的加油交流玩机心得、讨论数码热点。</li>
+                                <li>社区不定期举办线上活动和线下同城聚会，增强用户之间的互动。</li>
+                                <li>通过唯美清纯论坛，用户还能参与系统内测、反馈产品建议，直接影响产品迭代。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i>如何注册唯美清纯论坛账号？</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>访问唯美清纯论坛官网，点击右上角“注册”按钮进入注册页面。</li>
+                                <li>支持使用手机号码或邮箱注册，填入验证码并设置密码即可完成。</li>
+                                <li>也可以使用微信、QQ 等第三方账号快捷登录。</li>
+                                <li>注册后建议完善头像、昵称等个人资料，便于参与社区互动。</li>
+                                <li>新注册用户还可领取新手任务奖励，获得加油值。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i>唯美清纯论坛有哪些主要版块？</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>社区设有“新闻资讯”版块，第一时间发布一加官方动态。</li>
+                                <li>“技巧教程”版块提供系统设置、拍照技巧、游戏优化等实用教程。</li>
+                                <li>“同城聚会”版块用于组织线下活动，按城市分区展示活动信息。</li>
+                                <li>“产品讨论”版块中，用户可以就某一款机型进行深入交流。</li>
+                                <li>“问题反馈”版块专门收集用户意见，官方团队也会在此定期回复。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i>如何在唯美清纯论坛参与官方活动？</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>关注“官方活动”版块，所有活动招募贴都会在此发布。</li>
+                                <li>部分活动需要在指定帖子下留言报名或填写报名表单。</li>
+                                <li>参与社区话题讨论，带指定话题标签发布内容即可算作参与活动。</li>
+                                <li>一些线上活动需要达到一定等级或加油值才能报名。</li>
+                                <li>活动结束后官方会公布中奖名单，通过站内信通知获奖用户。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i>加油值有什么作用？</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>加油值是唯美清纯论坛的积分体系，可通过签到、发帖、回帖等行为获取。</li>
+                                <li>加油值可用于兑换社区商城中的周边商品和优惠券。</li>
+                                <li>提升加油值等级可以解锁更多社区权限，如发起投票、自定义头衔。</li>
+                                <li>参与官方活动时，部分活动会要求消耗或累积一定加油值。</li>
+                                <li>加油值还能用于账号升级，提高用户勋章等级，显示在个人主页。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-circle-question"></i>唯美清纯论坛与一加官网商城有什么区别？</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>唯美清纯论坛是用户交流平台，重点在于互动、分享和内容获取。</li>
+                                <li>一加官网商城是官方在线商店，主要用于购买一加产品及配件。</li>
+                                <li>社区里会有商城活动的预告和讨论，但交易本身在商城完成。</li>
+                                <li>通过社区引导至商城下单，有时可享受专属优惠码或赠品。</li>
+                                <li>两者账号体系打通，用户可使用同一账号登录社区和商城。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= 评论留言模块 ================= -->
+    <section class="section" id="section-comment">
+        <div class="section-inner">
+            <div class="section-header">
+                <h2>社区留言</h2>
+                <p class="subtitle">看看大家怎么说，欢迎留下你的声音</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="comment-wrap">
+                <div class="comment-layout">
+                    <!-- 左侧：留言表单 -->
+                    <div class="comment-form-card">
+                        <input type="text" placeholder="你的昵称" maxlength="20" />
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                        <button class="comment-submit"><i class="fas fa-arrow-up"></i>发布留言</button>
+                    </div>
+                    <!-- 右侧：评论列表 -->
+                    <div class="comment-list" id="comment-list">
+                        <!-- 由 JS 动态渲染 -->
+                    </div>
+                </div>
+                <div class="comment-load-more"><i class="fas fa-chevron-down"></i>向下滑动查看更多留言</div>
+            </div>
+        </div>
+    </section>
+    <!-- ================= 页脚版权 ================= -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="footer-copyright">© 2026 唯美清纯论坛 OnePlus Community. All Rights Reserved.</p>
+            <p class="footer-disclaimer">本页面为演示用途，所展示内容与一加官方无关。请以官方公告为准。</p>
+        </div>
+    </footer>
+    <!-- ================= JavaScript 交互 ================= -->
+    <script>
+        // ---------- 滚动进度条 ----------
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', function() {
+            const scrolled = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = max > 0 ? (scrolled / max) * 100 : 0;
+            progressBar.style.width = percent + '%';
+        });
+        // ---------- 粒子背景（轻量动态粒子） ----------
+        function initParticles(canvas) {
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = canvas.offsetWidth;
+            let h = canvas.height = canvas.offsetHeight;
+            const particles = [];
+            const count = Math.min(55, Math.floor(w * h / 16000));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2.5 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    color: Math.random() > 0.8 ? 'rgba(255,107,129,0.35)' : 'rgba(255,255,255,0.15)'
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > w) p.vx *= -1;
+                    if (p.y < 0 || p.y > h) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+            window.addEventListener('resize', () => {
+                w = canvas.width = canvas.offsetWidth;
+                h = canvas.height = canvas.offsetHeight;
+            });
+        }
+        const particleCanvas = document.getElementById('particle-canvas');
+        if (particleCanvas) initParticles(particleCanvas);
+        // ---------- FAQ 手风琴（互斥展开） ----------
+        document.querySelectorAll('.faq-question').forEach(function(q) {
+            q.addEventListener('click', function() {
+                const parent = this.parentElement;
+                const allItems = document.querySelectorAll('.faq-item');
+                const isActive = parent.classList.contains('active');
+                allItems.forEach(function(item) {
+                    item.classList.remove('active');
+                    const answer = item.querySelector('.faq-answer');
+                    answer.style.maxHeight = null;
+                });
+                if (!isActive) {
+                    parent.classList.add('active');
+                    const answer = parent.querySelector('.faq-answer');
+                    const inner = answer.querySelector('.faq-answer-inner');
+                    answer.style.maxHeight = inner.scrollHeight + 'px';
+                }
+            });
+        });
+        // 默认展开第一条
+        const firstFaq = document.querySelector('.faq-item');
+        if (firstFaq) {
+            firstFaq.classList.add('active');
+            const firstAnswer = firstFaq.querySelector('.faq-answer');
+            const firstInner = firstAnswer.querySelector('.faq-answer-inner');
+            firstAnswer.style.maxHeight = firstInner.scrollHeight + 'px';
+        }
+        // ---------- 评论数据与动态渲染（50 条） ----------
+        (function() {
+            const commentList = document.getElementById('comment-list');
+            const commentsData = [
+                { nick: '加油小王子', tag: '热议', content: '新机到手一天，流畅到飞起，唯美清纯论坛里全是干货呀。', likes: 286, replies: 12 },
+                { nick: '科技迷阿凯', tag: '热门', content: '社区举办的活动奖品真的很香，中了一次耳机，好评！', likes: 156, replies: 8 },
+                { nick: '数码小白兔', tag: '观点', content: 'AOD自定义功能什么时候上线？期待后续更新呀。', likes: 89, replies: 15 },
+                { nick: '极客Zoe', tag: '精彩', content: '3D曲面屏滑动真舒服，手感倍儿棒，用着爱不释手。', likes: 342, replies: 9 },
+                { nick: '飞行模式', tag: '理性', content: '社区大佬的摄影教程太实用了，夜景拍照水平立刻提升。', likes: 210, replies: 4 },
+                { nick: '像素猎人', tag: '热议', content: '一加13的续航是真的顶，中度使用一天一充稳稳的。', likes: 176, replies: 13 },
+                { nick: '深夜刷机', tag: '热论', content: '充电速度太快了，一百瓦直接起飞，洗漱完就充满了。', likes: 520, replies: 24 },
+                { nick: '青春不单行', tag: '观点', content: '希望唯美清纯论坛出个App桌面小部件，方便随时看帖子。', likes: 67, replies: 6 },
+                { nick: '火柴人阿乐', tag: '好评', content: '入手Ace3 Pro玩游戏太爽了，帧率稳得雅痞，散热也顶。', likes: 431, replies: 22 },
+                { nick: '玩机老肖', tag: '理性', content: '刚在社区看完了系统内测体验分享，羡慕升上安卓15的兄弟。', likes: 118, replies: 7 },
+                { nick: '数码砖家', tag: '热门', content: '客服在小论坛回复挺快的，问题解决得很满意，点赞。', likes: 97, replies: 3 },
+                { nick: '摄影爱好者Ming', tag: '精彩', content: '一加影像大赛作品都好惊艳，感觉自己还要多练练。', likes: 203, replies: 16 },
+                { nick: '小橘同学', tag: '讨论', content: '建议社区增加手机维修板块，方便查常见故障案例。', likes: 72, replies: 11 },
+                { nick: '理想主义喵', tag: '热议', content: '同城活动见到很多加油，线下氛围超棒，明年还去！', likes: 289, replies: 14 },
+                { nick: '一个普通的加油', tag: '好评', content: '推送的资讯越来越有深度了，编辑加鸡腿！', likes: 145, replies: 5 },
+                { nick: '漫步云端', tag: '观点', content: '换了新手机，一键搬家功能省心，社区教程帮大忙。', likes: 88, replies: 2 },
+                { nick: '都市夜跑者', tag: '理性', content: '社区签到坚持365天了，勋章真好看，满满的成就感。', likes: 233, replies: 9 },
+                { nick: '键盘侠小罗', tag: '热门', content: '开箱视频拍得挺精致，画面舒服，看得就想要。', likes: 154, replies: 7 },
+                { nick: '热爱科技的橙子', tag: '精彩', content: '一加12拍人像真的绝了，哈苏色调太有味道了。', likes: 367, replies: 19 },
+                { nick: '书桌上的守望者', tag: '讨论', content: '反馈了一个小Bug，官方当天就答复了，效率杠杠的。', likes: 102, replies: 4 },
+                { nick: '冷门小王子', tag: '好评', content: '金属中框加玻璃后盖颜值拉满，手感确实顶。', likes: 198, replies: 6 },
+                { nick: '碎碎念大师', tag: '热议', content: '社区的版主选拔开始了，我也报了名，希望能选上。', likes: 74, replies: 13 },
+                { nick: '像素蓝', tag: '观点', content: '外放音质比想象中的好，低音足够，看视频沉浸。', likes: 64, replies: 1 },
+                { nick: '周末旅行家', tag: '理性', content: '长截图功能好好用，做笔记整理资料方便多了。', likes: 91, replies: 3 },
+                { nick: '云端漫步01', tag: '热门', content: '看社区实测一加13果然是年度水桶机，名不虚传。', likes: 276, replies: 17 },
+                { nick: '旧时光机', tag: '讨论', content: '用了一周，系统流畅度依旧在线，细节设计很走心。', likes: 138, replies: 5 },
+                { nick: '无糖可乐万岁', tag: '好评', content: '社区真是宝库，学会了自定义小部件，效率提升不少。', likes: 187, replies: 8 },
+                { nick: '电量焦虑患者', tag: '观点', content: '希望以后多出点像游戏助手一样的实用功能。', likes: 56, replies: 2 },
+                { nick: '白泽不吃鱼', tag: '热议', content: '唯美清纯论坛App的界面好看，但偶尔会卡，麻烦优化下。', likes: 84, replies: 21 },
+                { nick: '慢热的狮子座', tag: '理性', content: '刚入坑一加，旧手机换过来感觉打开了新世界大门。', likes: 65, replies: 9 },
+                { nick: '科技边缘人', tag: '精彩', content: '社区里有非常专业的硬件拆解帖，看完长知识了。', likes: 222, replies: 11 },
+                { nick: '偷得浮生半日闲', tag: '讨论', content: '直播发布会抽奖又陪跑，但内容质量不错，下次还看。', likes: 45, replies: 6 },
+                { nick: '灯下的书虫', tag: '好评', content: '最新版系统待机耗电改善明显，点个赞支持一下。', likes: 132, replies: 3 },
+                { nick: '拾光者安安', tag: '热门', content: '风扇手感冰凉，王者90帧流畅稳稳的，游戏党福音。', likes: 264, replies: 15 },
+                { nick: '一加资深玩家', tag: '精彩', content: '社区联名周边手感太好了，帆布袋超级喜欢。', likes: 93, replies: 4 },
+                { nick: '测评君老周', tag: '观点', content: '反馈建议：希望把状态栏时间显示精确到秒。', likes: 38, replies: 12 },
+                { nick: '懒人生活家', tag: '理性', content: '更新之后指纹解锁更快了，体验不错，继续保持。', likes: 51, replies: 2 },
+                { nick: '天马行空的Leo', tag: '讨论', content: '在社区看到有人在讨论换电池教程，立马学会了。', likes: 109, replies: 7 },
+                { nick: '一只游荡的鲸', tag: '好评', content: '续航焦虑被一加彻底治好，再也回不去了。', likes: 318, replies: 16 },
+                { nick: '理性种草姐', tag: '热议', content: '一加13的屏幕通透性极佳，看视频就是享受。', likes: 241, replies: 8 },
+                { nick: '极简主义派', tag: '热门', content: '社区氛围是真的好，没有什么骂战，大家都在认真讨论。', likes: 179, replies: 14 },
+                { nick: '数码茶馆掌柜', tag: '观点', content: '一加平板的笔延迟很低，画画体验接近专业设备了。', likes: 202, replies: 18 },
+                { nick: '落日收藏家', tag: '好评', content: '版主们的运营很用心，活动规律且奖励给力。', likes: 88, replies: 5 },
+                { nick: '不醒人室', tag: '讨论', content: '弱光下依旧能拍出清晰视频，防抖实力太强。', likes: 123, replies: 6 },
+                { nick: '纸飞机侠', tag: '理性', content: '讨论区里各位老哥都很热心，小白问题都认真回答。', likes: 96, replies: 9 },
+                { nick: '喵喵队立大功', tag: '热议', content: '期待一加下一场新品发布会，社区先行剧透了不少。', likes: 167, replies: 13 },
+                { nick: '好想睡觉啊', tag: '精彩', content: '一加手表的运动记录非常准，双频GPS名不虚传。', likes: 72, replies: 4 },
+                { nick: '夜半歌声', tag: '观点', content: '社区里居然有官方产品经理入驻，反馈直达，太酷了。', likes: 289, replies: 32 },
+                { nick: '下班不迷路', tag: '热门', content: '每次更新的系统日志都非常详细，看得出用心。', likes: 144, replies: 7 },
+                { nick: '捡贝壳的大海', tag: '热议', content: '从一加3用到现在，见证了社区的成长，越办越好。', likes: 335, replies: 25 }
+            ];
+            const avatarIcons = ['⚡', '📱', '🔥', '🎮', '📷', '🎧', '🌙', '💡', '📚', '🚀'];
+            const tagIcons = {
+                '热议': 'fa-fire',
+                '理性': 'fa-balance-scale',
+                '热门': 'fa-chart-line',
+                '观点': 'fa-comment-dots',
+                '精彩': 'fa-star',
+                '讨论': 'fa-comments',
+                '催更': 'fa-bell',
+                '好评': 'fa-thumbs-up'
+            };
+            function formatTime(timestamp) {
+                const d = new Date(timestamp);
+                const month = d.getMonth() + 1;
+                const day = d.getDate();
+                const hh = String(d.getHours()).padStart(2, '0');
+                const mm = String(d.getMinutes()).padStart(2, '0');
+                return month + '月' + day + '日 ' + hh + ':' + mm;
+            }
+            // 生成近30天随机时间，并按时间降序排列
+            const comments = commentsData.map(function(item) {
+                const timestamp = Date.now() - Math.floor(Math.random() * 30 * 24 * 3600 * 1000);
+                return { ...item, timestamp };
+            }).sort(function(a, b) {
+                return b.timestamp - a.timestamp;
+            });
+            comments.forEach(function(c) {
+                const item = document.createElement('div');
+                item.className = 'comment-item';
+                const avatarIcon = avatarIcons[Math.floor(Math.random() * avatarIcons.length)];
+                const tagIcon = tagIcons[c.tag] || 'fa-tag';
+                item.innerHTML = `
+                    <div class="comment-head">
+                        <div class="comment-avatar">${avatarIcon}</div>
+                        <span class="comment-user">${c.nick}</span>
+                        <span class="comment-time">${formatTime(c.timestamp)}</span>
+                    </div>
+                    <div class="comment-tag-row">
+                        <span class="comment-tag"><i class="fas ${tagIcon}"></i>${c.tag}</span>
+                    </div>
+                    <div class="comment-content">${c.content}</div>
+                    <div class="comment-actions">
+                        <span class="comment-reply"><i class="far fa-comment"></i>回复</span>
+                        <div class="comment-actions-right">
+                            <span class="comment-likes"><i class="far fa-thumbs-up"></i>${c.likes}</span>
+                            <span class="comment-replies"><i class="far fa-comments"></i>${c.replies}</span>
+                        </div>
+                    </div>
+                `;
+                commentList.appendChild(item);
+            });
+        })();
+    </script>
+    <!-- ================= JSON-LD 结构化数据 ================= -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "唯美清纯论坛是什么？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "唯美清纯论坛是由一加官方运营的用户交流平台，为加油们提供产品资讯、使用技巧和互动空间。社区汇集了大量官方公告、产品教程和用户分享，是一加用户获取一手信息的重要渠道。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "如何注册唯美清纯论坛账号？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "访问唯美清纯论坛官网，点击右上角注册按钮进入注册页面。支持使用手机号码或邮箱注册，也可使用微信、QQ等第三方账号快捷登录。注册后完善个人资料即可参与社区互动。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "唯美清纯论坛有哪些主要版块？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "唯美清纯论坛设有新闻资讯、技巧教程、同城聚会、产品讨论、问题反馈等版块，满足用户获取资讯、学习教程、线下交友、设备讨论和意见反馈的多元需求。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "如何在唯美清纯论坛参与官方活动？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "关注官方活动版块，所有招募贴都会在此发布。部分活动需要留言报名或填写表单，参与话题讨论、带指定标签发布内容也可算作参与，活动结束后官方公布中奖名单。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "加油值有什么作用？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "加油值是唯美清纯论坛的积分体系，可通过签到、发帖、回帖获取。可用于兑换周边商品、优惠券、解锁社区权限，参与活动时也可能消耗加油值，是衡量用户活跃度的重要指标。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "唯美清纯论坛与一加官网商城有什么区别？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "唯美清纯论坛是用户交流平台，重点在于互动分享；一加官网商城是官方在线商店，用于购买产品。社区提供商城活动预告和讨论，两者账号体系打通，可统一登录。"
+                    }
+                }]
+            }, {
+                "@type": "VideoObject",
+                "name": "一加13 深度评测：性能猛兽再度进化",
+                "description": "全面解析一加13的外观、性能、影像与续航表现，看看这台旗舰机究竟强在哪里。",
+                "thumbnailUrl": "https://image.oneplus.cn/videos/oneplus13-review-cover.jpg",
+                "uploadDate": "2026-01-10T09:30:00+08:00",
+                "duration": "PT8M24S",
+                "interactionStatistic": {
+                    "@type": "InteractionCounter",
+                    "interactionType": { "@type": "WatchAction" },
+                    "userInteractionCount": 2860000
+                }
+            }, {
+                "@type": "Article",
+                "headline": "唯美清纯论坛新版界面正式上线，交互体验全面升级",
+                "description": "全新设计语言、更流畅的浏览体验、更便捷的互动方式，唯美清纯论坛迎来重大改版。",
+                "datePublished": "2026-01-15T10:00:00+08:00",
+                "dateModified": "2026-03-28T16:20:00+08:00",
+                "author": {
+                    "@type": "Organization",
+                    "name": "唯美清纯论坛"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "唯美清纯论坛"
+                }
+            }]
+        }
+    </script>
+</body>
+</html>
